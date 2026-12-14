@@ -32,7 +32,7 @@ function loadDotEnv() {
 loadDotEnv();
 
 const PORT = Number(process.env.PORT || 4173);
-const HOST = process.env.HOST || "127.0.0.1";
+const HOST = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
 const COOKIE_NAME = "lc_admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
@@ -400,6 +400,11 @@ const server = http.createServer(async (req, res) => {
   const ip = req.socket.remoteAddress || "127.0.0.1";
 
   try {
+    /* ---------- HEALTH CHECK (RENDER) ---------- */
+    if (pathname === "/health" && method === "GET") {
+      return sendJson(res, 200, { ok: true, status: "healthy" });
+    }
+
     /* ---------- PUBLIC API ---------- */
     if (pathname === "/api/content" && method === "GET") {
       const content = readJson(CONTENT_FILE, {});
@@ -526,12 +531,13 @@ Return STRICT JSON ONLY with keys:
         return sendJson(res, 401, { error: "Invalid admin password." });
       }
       const token = signSession(sessionSecret);
+      const isHttps = req.headers["x-forwarded-proto"] === "https" || Boolean(process.env.RENDER);
       return sendJson(
         res,
         200,
         { ok: true },
         {
-          "Set-Cookie": `${COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`
+          "Set-Cookie": `${COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${isHttps ? "; Secure" : ""}`
         }
       );
     }
