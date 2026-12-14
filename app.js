@@ -1643,7 +1643,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: question, lang: currentLang, history: aiHistory.slice(-4) })
           });
-          const data = await res.json();
+          const ct = res.headers.get("content-type") || "";
+          const data = ct.includes("application/json") ? await res.json().catch(() => ({})) : {};
           const reply = data.reply || data.error || "Sorry, I couldn't reach the AI right now.";
           aiHistory.push({ role: "user", content: question }, { role: "assistant", content: reply });
           if (stepBadge) stepBadge.textContent = data.provider === "nvidia-nim" ? "NVIDIA NIM" : "LOKESH AI";
@@ -1661,6 +1662,7 @@
 
   /* ==================== 14. LIVE CMS HYDRATION FROM ADMIN ==================== */
   async function hydrateFromCms() {
+  if (location.hostname.endsWith("github.io")) return; // static host has no CMS API
     try {
       const res = await fetch("/api/content", { cache: "no-store" });
       if (!res.ok) return;
@@ -1730,7 +1732,7 @@
         sec1Num: "01 / SELECTED WORK",
         sec1TitleA: "Projects I've",
         sec1TitleB: "Built",
-        sec1Desc: "Four live websites I planned, built, and launched end-to-end, plus two data analytics and machine learning projects. Click any card to read how it works, or visit the live site directly.",
+        sec1Desc: "Four live websites I planned, built, and launched end-to-end, plus three data analytics and machine learning projects. Click any card to read how it works, or visit the live site directly.",
         fAll: "All Projects (7)",
         fWeb: "Live Websites (4)",
         fData: "Data, ML & RAG (3)",
@@ -1890,8 +1892,9 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ jobDescription: jd, lang: currentLang })
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || "Fit check failed");
+          const ct = res.headers.get("content-type") || "";
+          const data = ct.includes("application/json") ? await res.json().catch(() => ({})) : {};
+          if (!res.ok) throw new Error(data.error || "The AI fit checker is unavailable right now. Please email Lokesh directly.");
           $("#fitScoreNum").textContent = `${Math.round(data.score || 80)}%`;
           $("#fitSummary").textContent = data.summary || "";
           $("#fitSkills").innerHTML = (data.matchedSkills || []).map((s) => `<span>${s}</span>`).join("");
@@ -1900,7 +1903,7 @@
           resultBox.hidden = false;
           if (status) status.textContent = data.provider === "nvidia-nim" ? "Powered by NVIDIA NIM" : "Instant Match Ready";
         } catch (err) {
-          if (status) status.textContent = err.message;
+          status.textContent = "The AI fit checker is unavailable right now. Please try again later or email Lokesh directly.";
         }
       });
     }
@@ -1920,7 +1923,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: q, projectId: activeModalProjectId, lang: currentLang })
         });
-        const data = await res.json();
+        const ct = res.headers.get("content-type") || "";
+        const data = ct.includes("application/json") ? await res.json().catch(() => ({})) : {};
         modalAnswer.textContent = data.reply || data.error || "Could not get an answer right now.";
       } catch {
         modalAnswer.textContent = "Could not reach the AI server.";
