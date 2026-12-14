@@ -131,6 +131,25 @@
         "Evaluated model precision, recall, and risk stratification to ensure balanced clinical interpretability."
       ],
       "meta": "DOMAIN: Applied Machine Learning\nFOCUS: Data Cleaning · Feature Work · Evaluation"
+    },
+    {
+      "id": "documind-ai",
+      "index": "PRJ // 07",
+      "role": "RAG · NLP · OPEN SOURCE",
+      "title": "DocuMind AI",
+      "category": "data",
+      "url": "https://github.com/chamakurilokesh866/documind-ai",
+      "domain": "github.com/chamakurilokesh866/documind-ai",
+      "image": "./assets/documind-ai.svg",
+      "summary": "A bilingual (English/German) RAG assistant that answers Berlin working-student questions only from trusted documents — hybrid BM25 + TF-IDF retrieval, inline citations, a confidence score, and abstention instead of hallucination. Pure Python, runs fully offline with zero API keys.",
+      "tags": ["Python", "RAG", "BM25", "TF-IDF", "NLP", "EN/DE"],
+      "diagram": ["Ingest (11 Sources · 168 Chunks)", "Hybrid BM25 + TF-IDF (RRF)", "Bilingual EN/DE & Fuzzy Match", "Grounded Citations & Confidence", "Abstention Guard"],
+      "highlights": [
+        "Ingests Markdown, text, CSV, JSON, and JSONL datasets (11 sources, 168 chunks) in pure Python stdlib with zero dependencies and zero API keys.",
+        "Hybrid retrieval fuses BM25 + TF-IDF cosine via Reciprocal Rank Fusion (RRF), plus EN/DE umlaut folding, bilingual synonyms, and fuzzy typo matching.",
+        "Grounded extractive answers with inline citations, confidence-based abstention, Web UI + JSON API, CLI, Docker, GitHub Actions CI, and 45 passing tests."
+      ],
+      "meta": "REPO: github.com/chamakurilokesh866/documind-ai\nTESTS: 45 Passing · CI Green\nMODE: Pure Python · Offline · EN/DE"
     }
   ]
 }

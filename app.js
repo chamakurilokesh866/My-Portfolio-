@@ -97,6 +97,22 @@
       ],
       tags: ["Python", "pandas", "NumPy", "scikit-learn", "Classification"],
       meta: "DOMAIN: Applied Machine Learning\nFOCUS: Data Cleaning · Feature Work · Evaluation"
+    },
+    "documind-ai": {
+      index: "PRJ // 07 · RAG · NLP · OPEN SOURCE",
+      title: "DocuMind AI — Offline Bilingual EN/DE RAG Assistant",
+      subtitle: "Answers Berlin questions strictly from trusted documents using hybrid BM25 + TF-IDF retrieval, inline citations, confidence scoring, and abstention instead of hallucination — built in pure Python stdlib with zero API keys.",
+      url: "https://github.com/chamakurilokesh866/documind-ai",
+      image: "./assets/documind-ai.svg",
+      diagram: ["Ingest (11 Sources · 168 Chunks)", "Hybrid BM25 + TF-IDF (RRF)", "Bilingual EN/DE & Fuzzy Match", "Grounded Citations & Confidence", "Abstention Guard"],
+      highlights: [
+        "Ingests Markdown, text, CSV, JSON, and JSONL datasets (11 sources, 168 chunks in the demo corpus) with pure Python standard library — zero external dependencies, zero API keys, runs completely offline.",
+        "Hybrid retrieval fuses BM25 + TF-IDF cosine similarity via Reciprocal Rank Fusion (RRF) with heading/phrase boosts, EN/DE umlaut folding, bilingual synonym expansion, and fuzzy typo matching.",
+        "Delivers extractive grounded answers with inline citations and confidence-based abstention, plus optional OpenAI-compatible LLM generation, Web UI + JSON API, CLI, retrieved-chunk debug view, Docker, and GitHub Actions CI.",
+        "Verified with 45 automated tests passing; measured 1.000 Recall@1, Recall@3, MRR, and abstention accuracy on a 34-question EN/DE demo evaluation set (reported honestly as a small demo-set benchmark)."
+      ],
+      tags: ["Python", "RAG", "BM25", "TF-IDF", "RRF", "NLP", "REST API", "Docker", "GitHub Actions"],
+      meta: "REPO: github.com/chamakurilokesh866/documind-ai\nTESTS: 45 Passing · CI Green\nMODE: Pure Python · 100% Offline · EN/DE"
     }
   };
 
@@ -1110,6 +1126,7 @@
       { label: "Launch IQ Earners (iqearners.online)", hint: "LIVE", run: () => window.open("https://iqearners.online", "_blank", "noopener") },
       { label: "Launch Helloooo (helloooo.site)", hint: "LIVE", run: () => window.open("https://helloooo.site", "_blank", "noopener") },
       { label: "Launch Sri Kamala Hospital (srikamalahospital.online)", hint: "LIVE", run: () => window.open("https://srikamalahospital.online", "_blank", "noopener") },
+      { label: "Open DocuMind AI (GitHub · RAG / NLP)", hint: "REPO", run: () => window.open("https://github.com/chamakurilokesh866/documind-ai", "_blank", "noopener") },
       { label: "Explore Interactive Skill Graph", hint: "SECTION", run: () => location.hash = "#skills" },
       { label: "View Career Trajectory", hint: "SECTION", run: () => location.hash = "#trajectory" },
       { label: "View Verified Credentials", hint: "SECTION", run: () => location.hash = "#credentials" },
@@ -1681,9 +1698,10 @@
         sec1TitleA: "Projects I've",
         sec1TitleB: "Built",
         sec1Desc: "Four live websites I planned, built, and launched end-to-end, plus two data analytics and machine learning projects. Click any card to read how it works, or visit the live site directly.",
-        fAll: "All Projects (6)",
+        fAll: "All Projects (7)",
         fWeb: "Live Websites (4)",
-        fData: "Data & ML (2)",
+        fData: "Data, ML & RAG (3)",
+        documindSummary: "A bilingual (English/German) RAG assistant that answers Berlin working-student questions only from trusted documents — hybrid BM25 + TF-IDF retrieval, inline citations, a confidence score, and abstention instead of hallucination. Pure Python, runs fully offline with zero API keys.",
         sec2Num: "02 / SKILLS & TOOLS",
         sec2TitleA: "What I",
         sec2TitleB: "Work With",
@@ -1733,9 +1751,10 @@
         sec1TitleA: "Meine",
         sec1TitleB: "Projekte",
         sec1Desc: "Vier eigene Live-Websites, die ich komplett geplant und umgesetzt habe, plus zwei Data-Analytics- und Machine-Learning-Projekte. Klicken Sie auf eine Karte für Details.",
-        fAll: "Alle Projekte (6)",
+        fAll: "Alle Projekte (7)",
         fWeb: "Live-Websites (4)",
-        fData: "Daten & ML (2)",
+        fData: "Daten, ML & RAG (3)",
+        documindSummary: "Ein zweisprachiger (Englisch/Deutsch) RAG-Assistent, der Fragen zum Werkstudentenleben in Berlin nur aus vertrauenswürdigen Dokumenten beantwortet — hybride BM25- + TF-IDF-Suche, Quellenangaben, Konfidenzwert und Enthaltung statt Halluzination. Reines Python, läuft komplett offline ohne API-Keys.",
         sec2Num: "02 / SKILLS & TOOLS",
         sec2TitleA: "Womit ich",
         sec2TitleB: "arbeite",

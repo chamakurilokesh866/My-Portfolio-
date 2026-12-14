@@ -180,6 +180,9 @@ function localFallbackReply(question, content, { lang = "en", project = null } =
     return "Lokesh studiert M.Sc. Data Science in Berlin und hat vier Live-Webplattformen (Roledost, IQ Earners, Helloooo und Sri Kamala Hospital) sowie Power-BI- und ML-Projekte umgesetzt. Kontakt: chamakurilokeshde@gmail.com.";
   }
 
+  if (/documind|rag|bm25|tf-?idf|nlp/.test(q)) {
+    return "DocuMind AI (github.com/chamakurilokesh866/documind-ai) is an offline-first bilingual EN/DE RAG assistant built in pure Python with hybrid BM25 + TF-IDF retrieval (RRF), inline citations, confidence-based abstention, Web UI/API, Docker, and 45 passing tests.";
+  }
   if (/roledost/.test(q)) {
     return "Roledost (roledost.app) is a job-application platform Lokesh built that matches real CVs to verified openings, filters out ghost jobs, checks visa requirements, and supports 10 to 30 tailored applications a day.";
   }
@@ -274,6 +277,7 @@ function localFitCheck(jobDescription, content, lang = "en") {
   if (/webrtc|websocket|video|real[- ]?time|chat/.test(jd)) relevantProjects.push("Helloooo (helloooo.site)");
   if (/health|hospital|bilingual|booking|web|customer/.test(jd)) relevantProjects.push("Sri Kamala Hospital (srikamalahospital.online)");
   if (/power\s*bi|dax|excel|kpi|sales|retail|analyst|analytics|reporting|sql/.test(jd)) relevantProjects.push("Retail Analytics Dashboard (Power BI)");
+  if (/rag|nlp|bm25|tf-?idf|search|retrieval|python|llm|ai|machine learning|\bml\b/.test(jd)) relevantProjects.push("DocuMind AI (Pure Python RAG · NLP)");
   if (/python|machine learning|\bml\b|scikit|pandas|data science|model/.test(jd)) relevantProjects.push("Health-Risk Prediction (Python / ML)");
   if (!relevantProjects.length) relevantProjects.push("Roledost (roledost.app)", "IQ Earners (iqearners.online)");
 
