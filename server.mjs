@@ -152,7 +152,7 @@ function buildContextPrompt(content, { lang = "en", project = null } = {}) {
     "CURRENT PORTFOLIO FACTS:",
     `Name: ${p.name || "Lokesh Chamakuri"}`,
     `Location: ${p.location || "Spandau, Berlin, Germany"}`,
-    `Availability: ${p.availability || "Working Student / Junior, up to 20h/week, immediate"}`,
+    `Availability: ${p.availability || "Data Scientist & Full-Stack Software Engineer based in Berlin, open to on-site, hybrid, or remote opportunities"}`,
     `Email: ${p.email || "chamakurilokeshde@gmail.com"}`,
     `Projects:\n${projectLines}`,
     projectFocus,
@@ -175,7 +175,7 @@ function localFallbackReply(question, content, { lang = "en", project = null } =
   if (lang === "de") {
     if (/roledost/.test(q)) return "Roledost (roledost.app) ist eine Bewerbungsplattform von Lokesh, die echte Lebensläufe mit geprüften Stellen abgleicht, Ghost-Jobs herausfiltert und Visa- sowie Sprachanforderungen prüft.";
     if (/iq\s*earner|exam|quiz|prüfung/.test(q)) return "IQ Earners (iqearners.online) ist eine Lern- und Prüfungsplattform mit 60 Kursen, 796 Lektionen, täglichen Quizzen und verifizierbaren Zertifikaten.";
-    if (/visa|berlin|werkstudent|stunden|verfügbar/.test(q)) return "Lokesh lebt in Berlin-Spandau und ist sofort verfügbar. Mit seinem Studentenvisum darf er während des Semesters bis zu 20 Stunden pro Woche und in den Semesterferien Vollzeit arbeiten.";
+    if (/berlin|karriere|verfügbar|stelle/.test(q)) return "Lokesh lebt in Berlin und ist offen für spannende Positionen in Full-Stack Software Engineering, Data Science und AI-Produktentwicklung.";
     if (/skill|python|data|ml|power bi|next|react|docker/.test(q)) return "Lokesh verbindet Full-Stack-Entwicklung (Next.js, React, TypeScript, Node.js, Supabase, PostgreSQL, Docker) mit Data Science (Python, pandas, scikit-learn, SQL, Power BI).";
     return "Lokesh studiert M.Sc. Data Science in Berlin und hat vier Live-Webplattformen (Roledost, IQ Earners, Helloooo und Sri Kamala Hospital) sowie Power-BI- und ML-Projekte umgesetzt. Kontakt: chamakurilokeshde@gmail.com.";
   }
@@ -192,8 +192,8 @@ function localFallbackReply(question, content, { lang = "en", project = null } =
   if (/hospital|kamala|health/.test(q)) {
     return "Sri Kamala Hospital (srikamalahospital.online) is a bilingual Telugu and English hospital portal for Suryapet with online OP token booking, 100+ lab test prices, pharmacy ordering, and a symptom helper.";
   }
-  if (/visa|berlin|availab|hours|working student/.test(q)) {
-    return `Lokesh lives in ${p.location || "Spandau, Berlin"} and is available immediately. His student visa allows up to 20 hours per week during the semester and full-time during semester breaks.`;
+  if (/berlin|availab|career|role|hire/.test(q)) {
+    return `Lokesh is based in ${p.location || "Berlin, Germany"} and open to Software Engineering, Data Science, and AI product opportunities (on-site in Berlin, hybrid, or remote).`;
   }
   if (/skill|python|data|ml|power bi|next|react|docker/.test(q)) {
     return "Lokesh works across full-stack web development (Next.js, React, TypeScript, Node.js, Supabase, PostgreSQL, Docker) and data science (Python, pandas, scikit-learn, SQL, Power BI, DAX).";
@@ -285,8 +285,8 @@ function localFitCheck(jobDescription, content, lang = "en") {
       ? "Hinweis: Lokesh spricht fließend Englisch und lernt derzeit aktiv Deutsch (A1 → A2)."
       : "Honest note: Lokesh is fluent in English and currently learning German (A1 → A2), so English-working teams are the smoothest fit.")
     : (lang === "de"
-      ? "Sofort verfügbar in Berlin (Studentenvisum: bis zu 20 Std./Woche im Semester, Vollzeit in den Ferien)."
-      : "Available immediately in Berlin on a Student Visa (up to 20 hrs/week during semester, full-time on breaks).");
+      ? "Ansässig in Berlin — offen für Software-, Data-Science- und AI-Engineering-Rollen (vor Ort, hybrid oder remote)."
+      : "Based in Berlin — open to Software Engineering, Data Science, and AI product roles (on-site, hybrid, or remote).");
 
   const summary = lang === "de"
     ? `Lokesh passt mit ${matchedSkills.length || 3} direkt passenden Kernkompetenzen sehr gut zu dieser Stelle und bringt echte Praxiserfahrung aus eigenen Live-Projekten mit.`
@@ -306,7 +306,7 @@ function localInboxTriage(msg) {
   const text = `${msg.name} ${msg.message}`.toLowerCase();
   let category = "General Inquiry";
   let priority = "Normal";
-  if (/interview|working student|werkstudent|junior|role|position|hiring|recruiter|cv|resume/.test(text)) {
+  if (/interview|role|position|hiring|recruiter|cv|resume|engineer|scientist/.test(text)) {
     category = "Recruiter / Job Opportunity";
     priority = "High";
   } else if (/project|freelance|website|build|quote|client/.test(text)) {
@@ -318,7 +318,7 @@ function localInboxTriage(msg) {
     category,
     priority,
     summary: `${msg.name} reached out regarding: "${msg.message.slice(0, 110)}${msg.message.length > 110 ? "..." : ""}"`,
-    draftReply: `Hi ${msg.name},\n\nThank you for reaching out! I'm based in Berlin and available immediately (up to 20 hrs/week during the semester and full-time on breaks). I'd be glad to discuss this further or jump on a quick call—feel free to let me know a time that works best for you.\n\nBest regards,\nLokesh Chamakuri`,
+    draftReply: `Hi ${msg.name},\n\nThank you for reaching out! I'm based in Berlin and would be glad to discuss this opportunity further or jump on a quick call—feel free to let me know a time that works best for you.\n\nBest regards,\nLokesh Chamakuri`,
     provider: "local-fallback"
   };
 }

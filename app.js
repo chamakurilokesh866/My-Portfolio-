@@ -1317,17 +1317,17 @@
       },
       {
         id: "credentials",
-        badge: "05 / BERLIN",
+        badge: "05 / CAREER",
         segments: [
-          "I'm based in Spandau, Berlin, and ready to start right away.",
-          "My student visa allows up to twenty hours a week during the semester, and full-time during semester breaks."
+          "I'm based in Berlin and focused on building full-stack products, data pipelines, and applied AI systems.",
+          "I'm certified in Python Data Analytics from IIT Madras and AWS Cloud."
         ]
       },
       {
         id: "contact",
         badge: "06 / CONTACT",
         segments: [
-          "If you're looking for a reliable working student or junior team member, I'd love to talk.",
+          "If you're hiring for a software, data science, or AI engineering team, I'd love to talk.",
           "You can copy my email here, connect on LinkedIn, or send a quick message."
         ]
       }
@@ -1343,11 +1343,11 @@
         ]
       },
       berlin: {
-        badge: "BERLIN VISA",
+        badge: "CAREER FOCUS",
         target: "#credentials",
         segments: [
-          "I live in Spandau, Berlin, and I have no notice period.",
-          "With my student visa, I can work twenty hours per week during the semester, and full-time during breaks."
+          "I'm based in Berlin and open to full-stack software engineering, data science, and AI product roles.",
+          "I enjoy owning products end-to-end, from architecture and data modeling to production launch."
         ]
       },
       datascience: {
@@ -1668,14 +1668,14 @@
         navEdu: "Education",
         navContact: "Contact",
         navAvailable: "Available",
-        heroAvail: "WORKING STUDENT / JUNIOR · UP TO 20H/WK · IMMEDIATE",
-        heroEyebrow: "M.SC. DATA SCIENCE STUDENT · FULL-STACK DEVELOPER · BERLIN",
-        heroLead: "Computer Science graduate now studying for an M.Sc. in Data Science in Berlin. I build and maintain live web products, work with data analytics and machine learning, and bring real customer-facing experience from sales and support.",
+        heroAvail: "DATA SCIENTIST & FULL-STACK ENGINEER · BERLIN",
+        heroEyebrow: "M.SC. DATA SCIENCE · FULL-STACK SOFTWARE ENGINEER · BERLIN",
+        heroLead: "Computer Science graduate now pursuing an M.Sc. in Data Science in Berlin. I build and maintain live web products, work with data analytics and machine learning, and bring real customer-facing experience from sales and support.",
         heroCta: "See My Projects",
         m1Label: "Live Websites Built",
         m2Label: "Web, BI & ML Projects",
-        m3Label: "Available in Berlin",
-        m3Sub: "Student visa · Full-time on breaks",
+        m3Label: "Data Science · Berlin",
+        m3Sub: "Full-Stack · AI · Analytics",
         scrollCue: "SCROLL TO EXPLORE",
         sec1Num: "01 / SELECTED WORK",
         sec1TitleA: "Projects I've",
@@ -1696,8 +1696,8 @@
         sec4TitleA: "Courses &",
         sec4TitleB: "Details",
         sec5Num: "05 / GET IN TOUCH",
-        sec5TitleA: "Looking for a Working Student in",
-        sec5Desc: "I'm available right away for Working Student or Junior roles in IT, data, or customer-facing teams. Feel free to email or send a quick message here.",
+        sec5TitleA: "Let's build your next product in",
+        sec5Desc: "Open to Software Engineering, Data Science, and AI product opportunities in Berlin or remote. Feel free to email or send a quick message here.",
         formHead: "SEND A QUICK MESSAGE",
         formName: "YOUR NAME / COMPANY",
         formEmail: "EMAIL ADDRESS",
@@ -1706,7 +1706,7 @@
         formNote: "Saved directly to Lokesh's inbox.",
         fitEyebrow: "RECRUITER TOOL · NVIDIA AI",
         fitTitle: "Check How My Profile Fits Your Role",
-        fitSub: "Paste a Working Student or Junior job description — get an honest match score, matching skills, and the most relevant projects I've built.",
+        fitSub: "Paste a Data Science, Full-Stack, or AI Engineering job description — get an honest match score, matching skills, and the most relevant projects I've built.",
         fitBtn: "Check Role Fit",
         placeholder: "Paste a job description or requirements here (English or German)...",
         aiPlaceholder: "Ask anything about Lokesh...",
@@ -1720,14 +1720,14 @@
         navEdu: "Ausbildung",
         navContact: "Kontakt",
         navAvailable: "Verfügbar",
-        heroAvail: "WERKSTUDENT / JUNIOR · BIS 20 STD./WOCHE · SOFORT",
-        heroEyebrow: "M.SC. DATA SCIENCE STUDENT · FULL-STACK ENTWICKLER · BERLIN",
-        heroLead: "Informatik-Absolvent und aktuell M.Sc. Data Science Student in Berlin. Ich entwickle und betreibe eigene Live-Webprodukte, arbeite mit Datenanalyse & Machine Learning und bringe echte Erfahrung im Kundenkontakt mit.",
+        heroAvail: "DATA SCIENTIST & FULL-STACK ENTWICKLER · BERLIN",
+        heroEyebrow: "M.SC. DATA SCIENCE · FULL-STACK SOFTWAREENTWICKLER · BERLIN",
+        heroLead: "Informatik-Absolvent und aktuell im M.Sc. Data Science in Berlin. Ich entwickle und betreibe eigene Live-Webprodukte, arbeite mit Datenanalyse & Machine Learning und bringe echte Erfahrung im Kundenkontakt mit.",
         heroCta: "Projekte ansehen",
         m1Label: "Eigene Live-Websites",
         m2Label: "Web-, BI- & ML-Projekte",
-        m3Label: "Verfügbar in Berlin",
-        m3Sub: "Studentenvisum · Vollzeit in den Ferien",
+        m3Label: "Data Science · Berlin",
+        m3Sub: "Full-Stack · AI · Analytics",
         scrollCue: "NACH UNTEN SCROLLEN",
         sec1Num: "01 / AUSGEWÄHLTE ARBEITEN",
         sec1TitleA: "Meine",
@@ -1748,8 +1748,8 @@
         sec4TitleA: "Kurse &",
         sec4TitleB: "Details",
         sec5Num: "05 / KONTAKT",
-        sec5TitleA: "Suchen Sie einen Werkstudenten in",
-        sec5Desc: "Ich bin sofort verfügbar für Werkstudenten- oder Junior-Stellen in IT, Datenanalyse oder Kundenservice. Schreiben Sie mir gern per E-Mail oder direkt hier.",
+        sec5TitleA: "Lassen Sie uns gemeinsam bauen in",
+        sec5Desc: "Offen für Software Engineering, Data Science und AI-Produktrollen in Berlin oder remote. Schreiben Sie mir gern per E-Mail oder direkt hier.",
         formHead: "KURZE NACHRICHT SENDEN",
         formName: "IHR NAME / UNTERNEHMEN",
         formEmail: "E-MAIL-ADRESSE",
@@ -1758,7 +1758,7 @@
         formNote: "Wird direkt in Lokeshs Postfach gespeichert.",
         fitEyebrow: "RECRUITER-TOOL · NVIDIA AI",
         fitTitle: "Prüfen Sie, wie mein Profil zu Ihrer Stelle passt",
-        fitSub: "Fügen Sie eine Werkstudenten- oder Junior-Stellenbeschreibung ein — für einen ehrlichen Match-Score, passende Skills und relevante Projekte.",
+        fitSub: "Fügen Sie eine Data-Science-, Full-Stack- oder AI-Engineering-Stellenbeschreibung ein — für einen ehrlichen Match-Score, passende Skills und relevante Projekte.",
         fitBtn: "Passung prüfen",
         placeholder: "Stellenbeschreibung oder Anforderungen hier einfügen (Deutsch oder Englisch)...",
         aiPlaceholder: "Frag etwas über Lokesh (DE/EN)...",
@@ -1805,9 +1805,9 @@
 
     // Recruiter Job-Description Fit Checker
     const SAMPLES = {
-      data: "Working Student Data Analytics (Berlin, 20h/week): Support KPI reporting and executive dashboards in Power BI & Excel, clean datasets in Python (pandas) and SQL, and help build predictive models with scikit-learn. Working language: English.",
-      fullstack: "Working Student Full-Stack Developer (Berlin): Build modern web apps in Next.js, React, TypeScript, and Node.js. Experience with PostgreSQL/Supabase, REST APIs, Git workflows, and deploying live products.",
-      support: "Working Student IT & Customer Operations (Berlin): Assist customers via email and phone, manage Microsoft 365 & ticket systems, keep CRM records clean, and collaborate with technical teams."
+      data: "Data Analyst / Data Scientist (Berlin): Build executive KPI dashboards in Power BI & Excel, clean and analyze datasets in Python (pandas) and SQL, and develop predictive classification models with scikit-learn. Working language: English.",
+      fullstack: "Full-Stack Software Engineer (Berlin / Remote): Build and ship modern production web applications in Next.js, React, TypeScript, and Node.js. Experience with PostgreSQL/Supabase, REST APIs, real-time WebSockets, and cloud deployment.",
+      support: "Technical Operations & Customer Solutions Specialist (Berlin): Guide customers and stakeholders, manage Microsoft 365 & CRM workflows, troubleshoot technical issues, and collaborate closely with engineering teams."
     };
 
     $$(".fit-sample-btn").forEach((btn) => {
@@ -1890,7 +1890,33 @@
     });
   }
 
+  /* ==================== 16. CLIENT-SIDE RIGHT-CLICK & DEVTOOLS GUARD ==================== */
+  function initClientProtection() {
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    document.addEventListener("dragstart", (e) => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = (e.key || "").toUpperCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      const blocked =
+        key === "F12" ||
+        (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+        (ctrlOrMeta && key === "U") ||
+        (e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C"));
+      if (blocked) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
   /* ==================== BOOT ==================== */
+  initClientProtection();
   initTheme();
   initBerlinClock();
   initCursor();
