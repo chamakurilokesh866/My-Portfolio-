@@ -327,9 +327,19 @@
     let width = 0, height = 0, dpr = 1;
     let pointer = { x: 0, y: 0, active: false };
 
-    const NODE_COUNT = 78;
+    const NODE_COUNT = isTouchDevice ? 28 : 44;
     const nodes = [];
     const pulses = [];
+    let isHeroVisible = true;
+    let lastFrameTime = 0;
+
+    const heroSection = $("#hero");
+    if (heroSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => { isHeroVisible = entries[0]?.isIntersecting ?? true; },
+        { threshold: 0.02 }
+      ).observe(heroSection);
+    }
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -374,6 +384,11 @@
     let targetRotX = 0, targetRotY = 0;
 
     function frame(t) {
+      requestAnimationFrame(frame);
+      if (!isHeroVisible || document.hidden) return;
+      if (t - lastFrameTime < 30) return; // Smooth ~33fps cap saves 50%+ GPU/CPU
+      lastFrameTime = t;
+
       ctx.clearRect(0, 0, width, height);
       const colors = getThemeColors();
       const cx = width * 0.64;
@@ -419,16 +434,17 @@
       }
       ctx.restore();
 
-      // Connect nearby projected nodes
+      // Connect nearby projected nodes (fast squared distance)
+      const maxDistSq = 120 * 120;
       for (let i = 0; i < projected.length; i++) {
         const a = projected[i];
         for (let j = i + 1; j < projected.length; j++) {
           const b = projected[j];
           const dx = a.sx - b.sx;
           const dy = a.sy - b.sy;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 118) {
-            const alpha = (1 - dist / 118) * 0.24 * Math.min(a.scale, b.scale);
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const alpha = (1 - Math.sqrt(distSq) / 120) * 0.24 * Math.min(a.scale, b.scale);
             ctx.strokeStyle = a.accent || b.accent
               ? `rgba(${colors.accentRgb}, ${alpha * 1.35})`
               : `rgba(${colors.cobaltRgb}, ${alpha})`;
@@ -438,9 +454,8 @@
             ctx.lineTo(b.sx, b.sy);
             ctx.stroke();
 
-            // Occasionally spawn a glowing signal pulse
-            if (!prefersReducedMotion && pulses.length < 16 && Math.random() < 0.0006) {
-              pulses.push({ i, j, p: 0, speed: 0.014 + Math.random() * 0.02 });
+            if (!prefersReducedMotion && pulses.length < 10 && Math.random() < 0.0008) {
+              pulses.push({ i, j, p: 0, speed: 0.018 + Math.random() * 0.02 });
             }
           }
         }
@@ -475,8 +490,6 @@
         ctx.arc(p.sx, p.sy, Math.max(1.1, p.size), 0, Math.PI * 2);
         ctx.fill();
       }
-
-      requestAnimationFrame(frame);
     }
 
     requestAnimationFrame(frame);
@@ -671,24 +684,31 @@
       });
     }
 
+    let isProjectsVisible = false;
+    let lastProjFrame = 0;
+    const projSec = $("#projects");
+    if (projSec && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => { isProjectsVisible = entries[0]?.isIntersecting ?? false; },
+        { threshold: 0.02 }
+      ).observe(projSec);
+    }
+
     function loop(t) {
+      if (!prefersReducedMotion) requestAnimationFrame(loop);
+      if ((!isProjectsVisible && lastProjFrame > 0) || document.hidden) return;
+      if (t - lastProjFrame < 36) return; // Smooth ~28fps cap for ambient charts
+      lastProjFrame = t;
+
       states.forEach((s) => {
         const { ctx, w, h, type } = s;
         ctx.clearRect(0, 0, w, h);
-        // Subtle dot grid
-        ctx.fillStyle = "rgba(255,255,255,0.06)";
-        for (let gx = 16; gx < w; gx += 24) {
-          for (let gy = 16; gy < h; gy += 24) {
-            ctx.fillRect(gx, gy, 1, 1);
-          }
-        }
         if (type === "webrtc") drawWebRTC(ctx, w, h, t);
         else if (type === "ai-exam") drawAiExam(ctx, w, h, t);
         else if (type === "bi-kpi") drawBiKpi(ctx, w, h, t);
         else if (type === "ml-cluster") drawMlCluster(ctx, w, h, t);
         else if (type === "proctor-radar") drawProctorRadar(ctx, w, h, t);
       });
-      if (!prefersReducedMotion) requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   }
@@ -814,7 +834,22 @@
     canvas.addEventListener("pointerup", () => { draggedNode = null; });
     canvas.addEventListener("pointerleave", () => { draggedNode = null; hoveredNode = null; });
 
-    function tick() {
+    let isSkillsVisible = false;
+    let lastSkillFrame = 0;
+    const skillsSec = $("#skills");
+    if (skillsSec && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => { isSkillsVisible = entries[0]?.isIntersecting ?? false; },
+        { threshold: 0.02 }
+      ).observe(skillsSec);
+    }
+
+    function tick(t) {
+      requestAnimationFrame(tick);
+      if ((!isSkillsVisible && lastSkillFrame > 0) || document.hidden) return;
+      if (t - lastSkillFrame < 24 && !draggedNode) return;
+      lastSkillFrame = t;
+
       const cx = w / 2;
       const cy = h / 2 - 10;
 
@@ -919,8 +954,6 @@
         ctx.fillText(n.id, n.x, n.y);
         ctx.restore();
       }
-
-      requestAnimationFrame(tick);
     }
 
     requestAnimationFrame(tick);
