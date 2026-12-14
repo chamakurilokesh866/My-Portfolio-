@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Lokesh Chamakuri Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <!-- LOGIN VIEW -->
+  <main class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-head">
+        <img src="./assets/portrait.jpg" alt="Lokesh" class="login-avatar" />
+        <div>
+          <span class="mono-tag accent">PORTFOLIO ADMIN</span>
+          <h1>Lokesh Chamakuri</h1>
+        </div>
+      </div>
+      <p class="muted">Sign in to manage your NVIDIA AI key, edit projects &amp; profile text, and read contact messages.</p>
+      <form id="loginForm" class="stack">
+        <label class="field">
+          <span class="mono-tag">ADMIN PASSWORD</span>
+          <input type="password" id="loginPassword" placeholder="Enter admin password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn-primary">Sign In to Dashboard</button>
+        <p class="error-msg" id="loginError" hidden></p>
+      </form>
+      <div class="login-foot">
+        <a href="/" class="link-muted">← Back to Portfolio</a>
+        <span class="mono-tag muted">Default local: lokesh-berlin-2026</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="dashboard-shell" id="dashboardShell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="./assets/portrait.jpg" alt="Lokesh" class="topbar-avatar" />
+        <div>
+          <strong>Portfolio Control Center</strong>
+          <span class="mono-tag muted">LOKESH CHAMAKURI · BERLIN</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="/" target="_blank" rel="noopener" class="btn-ghost">Open Live Site ↗</a>
+        <button type="button" class="btn-ghost" id="logoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="dash-container">
+      <!-- KPI Overview -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="mono-tag muted">PAGE VIEWS</span>
+          <strong id="statViews">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="mono-tag muted">AI CONVERSATIONS</span>
+          <strong id="statAiChats">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="mono-tag muted">INBOX MESSAGES</span>
+          <strong id="statMessages">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="mono-tag muted">NVIDIA NIM STATUS</span>
+          <strong id="statNvidia" class="status-pill">Not Configured</strong>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="nvidia" role="tab">NVIDIA AI &amp; Keys</button>
+        <button class="tab-btn" data-tab="profile" role="tab">Profile &amp; Bio</button>
+        <button class="tab-btn" data-tab="projects" role="tab">Projects (<span id="projectCount">0</span>)</button>
+        <button class="tab-btn" data-tab="inbox" role="tab">Inbox (<span id="unreadCount">0</span>)</button>
+        <button class="tab-btn" data-tab="security" role="tab">Security</button>
+      </nav>
+
+      <!-- TAB 1: NVIDIA AI -->
+      <section class="tab-panel active" id="tab-nvidia">
+        <div class="panel-grid">
+          <div class="card">
+            <h2>NVIDIA NIM API Configuration</h2>
+            <p class="muted">Your NVIDIA key is stored strictly on the server (<code>portfolio/data/secrets.json</code>) and never sent to visitors' browsers.</p>
+            <div class="key-status-box">
+              <span class="mono-tag muted">SAVED KEY</span>
+              <code id="maskedKeyDisplay">None (using local fallback answers)</code>
+            </div>
+            <form id="nvidiaKeyForm" class="stack">
+              <label class="field">
+                <span class="mono-tag">NVIDIA API KEY (nvapi-...)</span>
+                <input type="password" id="nvidiaApiKeyInput" placeholder="Paste nvapi-... key from build.nvidia.com" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="mono-tag">NVIDIA BASE URL</span>
+                <input type="url" id="nvidiaBaseUrlInput" value="https://integrate.api.nvidia.com/v1" />
+              </label>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary">Save NVIDIA Key</button>
+                <button type="button" class="btn-ghost" id="testNvidiaBtn">Test Connection</button>
+                <button type="button" class="btn-danger" id="clearNvidiaBtn">Remove Key</button>
+              </div>
+              <p class="status-note" id="nvidiaTestOutput"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>AI Assistant Behavior</h2>
+            <form id="aiSettingsForm" class="stack">
+              <label class="toggle-row">
+                <input type="checkbox" id="aiEnabledInput" checked />
+                <span>Enable Live AI Chat inside Lokesh's Tour widget</span>
+              </label>
+              <label class="field">
+                <span class="mono-tag">NVIDIA NIM MODEL</span>
+                <select id="aiModelSelect">
+                  <option value="meta/llama-3.1-8b-instruct">meta/llama-3.1-8b-instruct (Fast &amp; Natural)</option>
+                  <option value="meta/llama-3.1-70b-instruct">meta/llama-3.1-70b-instruct (High Quality)</option>
+                  <option value="nvidia/llama-3.1-nemotron-70b-instruct">nvidia/llama-3.1-nemotron-70b-instruct (Nemotron)</option>
+                  <option value="mistralai/mixtral-8x22b-instruct-v0.1">mistralai/mixtral-8x22b-instruct-v0.1</option>
+                  <option value="custom">Custom Model ID...</option>
+                </select>
+              </label>
+              <label class="field" id="customModelWrap" hidden>
+                <span class="mono-tag">CUSTOM NVIDIA MODEL ID</span>
+                <input type="text" id="customModelInput" placeholder="e.g. qwen/qwen2.5-72b-instruct" />
+              </label>
+              <label class="field">
+                <span class="mono-tag">SYSTEM INSTRUCTIONS</span>
+                <textarea id="aiSystemPrompt" rows="6"></textarea>
+              </label>
+              <button type="submit" class="btn-primary">Save AI Settings</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="card">
+          <h2>Profile &amp; Availability</h2>
+          <p class="muted">Changes saved here update your live portfolio immediately on refresh.</p>
+          <form id="profileForm" class="form-grid">
+            <label class="field">
+              <span class="mono-tag">FULL NAME</span>
+              <input type="text" id="profName" required />
+            </label>
+            <label class="field">
+              <span class="mono-tag">LOCATION</span>
+              <input type="text" id="profLocation" required />
+            </label>
+            <label class="field full">
+              <span class="mono-tag">HERO EYEBROW</span>
+              <input type="text" id="profEyebrow" required />
+            </label>
+            <label class="field full">
+              <span class="mono-tag">AVAILABILITY BANNER</span>
+              <input type="text" id="profAvailability" required />
+            </label>
+            <label class="field full">
+              <span class="mono-tag">HERO INTRO BIO</span>
+              <textarea id="profBio" rows="3" required></textarea>
+            </label>
+            <label class="field">
+              <span class="mono-tag">PUBLIC EMAIL</span>
+              <input type="email" id="profEmail" required />
+            </label>
+            <label class="field">
+              <span class="mono-tag">GITHUB URL</span>
+              <input type="url" id="profGithub" required />
+            </label>
+            <label class="field full">
+              <span class="mono-tag">LINKEDIN URL</span>
+              <input type="url" id="profLinkedin" required />
+            </label>
+            <label class="field full">
+              <span class="mono-tag">TOUR GREETING MESSAGE</span>
+              <textarea id="profTourGreeting" rows="2"></textarea>
+            </label>
+            <div class="full">
+              <button type="submit" class="btn-primary">Save Profile Changes</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROJECTS -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h2>Manage Projects</h2>
+              <p class="muted">Edit existing projects, add new live websites, or remove old ones.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" id="addProjectBtn">+ Add Project</button>
+              <button type="button" class="btn-primary" id="saveProjectsBtn">Save All Projects</button>
+            </div>
+          </div>
+          <div id="projectsEditorList" class="projects-editor-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INBOX -->
+      <section class="tab-panel" id="tab-inbox">
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h2>Contact Messages Inbox</h2>
+              <p class="muted">Messages submitted through your portfolio contact form appear here automatically.</p>
+            </div>
+            <button type="button" class="btn-ghost" id="refreshInboxBtn">Refresh</button>
+          </div>
+          <div id="inboxList" class="inbox-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SECURITY -->
+      <section class="tab-panel" id="tab-security">
+        <div class="card" style="max-width: 540px;">
+          <h2>Update Admin Password</h2>
+          <p class="muted">Change the default local password before deploying to production.</p>
+          <form id="passwordForm" class="stack">
+            <label class="field">
+              <span class="mono-tag">NEW ADMIN PASSWORD (MIN 6 CHARS)</span>
+              <input type="password" id="newAdminPassword" minlength="6" placeholder="Enter a strong new password" required />
+            </label>
+            <button type="submit" class="btn-primary">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="./admin.js"></script>
+</body>
+</html>

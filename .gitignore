@@ -1,0 +1,4 @@
+.env
+data/secrets.json
+data/messages.json
+data/analytics.json

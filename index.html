@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokesh Chamakuri — Data Science · Full-Stack Builder · Berlin</title>
+  <meta name="description" content="Portfolio of Lokesh Chamakuri — M.Sc. Data Science student in Berlin combining full-stack product engineering, machine learning, and customer experience." />
+
+  <!-- Distinctive Typography: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Architectural Film Grain Overlay & Ambient Aurora Orbs -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="aurora-orbs" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Cinematic Boot Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="mono-tag">BERLIN, GERMANY</span>
+        <span class="mono-tag">PORTFOLIO</span>
+      </div>
+      <div class="preloader-center">
+        <div class="preloader-name">LOKESH CHAMAKURI</div>
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+      </div>
+      <div class="preloader-bottom">
+        <span class="mono-tag">DATA SCIENCE · FULL-STACK DEVELOPMENT</span>
+        <span class="preloader-pct mono-tag" id="preloaderPct">00%</span>
+      </div>
+    </div>
+    <div class="preloader-curtain top"></div>
+    <div class="preloader-curtain bottom"></div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Glass Navigation Dock -->
+  <header class="nav-shell" id="navShell">
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand magnetic" data-cursor="TOP">
+        <span class="nav-avatar-wrap" aria-hidden="true">
+          <img src="./assets/portrait.jpg" alt="" class="nav-avatar-img" />
+        </span>
+        <span class="brand-fullname">
+          <span class="brand-first">Lokesh</span>
+          <span class="brand-last">Chamakuri</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects" class="nav-link magnetic" data-cursor="WORK" data-i18n="navProjects">Projects</a>
+        <a href="#skills" class="nav-link magnetic" data-cursor="SKILLS" data-i18n="navSkills">Skills</a>
+        <a href="#trajectory" class="nav-link magnetic" data-cursor="STORY" data-i18n="navExp">Experience</a>
+        <a href="#credentials" class="nav-link magnetic" data-cursor="CERTS" data-i18n="navEdu">Education</a>
+        <a href="#contact" class="nav-link magnetic" data-cursor="HELLO" data-i18n="navContact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-toggle magnetic" id="langToggle" type="button" aria-label="Switch language between English and German" data-cursor="LANG">
+          <span class="mono-tag" id="langToggleLabel">EN / DE</span>
+        </button>
+        <button class="cmd-trigger magnetic" id="cmdTrigger" type="button" aria-label="Open Command Palette" data-cursor="CMD">
+          <span class="mono-tag">⌘K</span>
+        </button>
+        <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Toggle Obsidian or Atelier Paper theme" data-cursor="THEME">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="nav-cta magnetic" data-cursor="HIRE">
+          <span class="pulse-dot"></span>
+          <span data-i18n="navAvailable">Available</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-Down Navigation Sheet -->
+    <div class="mobile-nav-sheet" id="mobileNavSheet" hidden>
+      <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projects</a>
+      <a href="#skills" class="mobile-nav-link" data-i18n="navSkills">Skills</a>
+      <a href="#trajectory" class="mobile-nav-link" data-i18n="navExp">Experience</a>
+      <a href="#credentials" class="mobile-nav-link" data-i18n="navEdu">Education</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <!-- Real-Time Interactive 3D Neural Mesh & Flow Field Canvas -->
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <!-- Live Berlin Telemetry Strip -->
+        <div class="telemetry-strip reveal-up">
+          <div class="telemetry-pill">
+            <span class="pulse-dot live"></span>
+            <span class="mono-tag">BERLIN, DE · SPANDAU</span>
+            <span class="telemetry-sep">/</span>
+            <span class="mono-tag" id="berlinClock">--:--:-- CET</span>
+          </div>
+          <div class="telemetry-pill highlight">
+            <span class="mono-tag" data-i18n="heroAvail">WORKING STUDENT / JUNIOR · UP TO 20H/WK · IMMEDIATE</span>
+          </div>
+        </div>
+
+        <!-- Hero Main Content (Clean Full-Width Editorial Layout) -->
+        <div class="hero-headline-wrap">
+          <p class="hero-eyebrow mono-tag scramble-text" data-i18n="heroEyebrow" data-text="M.SC. DATA SCIENCE STUDENT · FULL-STACK DEVELOPER · BERLIN">
+            M.SC. DATA SCIENCE STUDENT · FULL-STACK DEVELOPER · BERLIN
+          </p>
+          <h1 class="hero-title" aria-label="Lokesh Chamakuri — Data Science and Full-Stack Developer in Berlin">
+            <span class="title-line"><span class="word-reveal">LOKESH</span></span>
+            <span class="title-line title-line-accent">
+              <span class="word-reveal">CHAMAKURI</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-lead-col reveal-up" style="--delay: 0.15s">
+            <p class="hero-lead" data-i18n="heroLead">
+              Computer Science graduate now studying for an M.Sc. in Data Science in Berlin.
+              I build and maintain live web products, work with data analytics and machine learning,
+              and bring real customer-facing experience from sales and support.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn-primary magnetic" data-cursor="VIEW">
+                <span class="btn-bg"></span>
+                <span class="btn-label" data-i18n="heroCta">See My Projects</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button type="button" class="btn-ghost magnetic copy-btn" data-copy="chamakurilokeshde@gmail.com" data-cursor="COPY">
+                <span class="mono-tag">chamakurilokeshde@gmail.com</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Highlights -->
+          <div class="hero-metrics-col reveal-up" style="--delay: 0.28s">
+            <div class="metric-card tilt-card" data-cursor="INFO">
+              <div class="card-glow"></div>
+              <span class="metric-index mono-tag">01</span>
+              <div class="metric-value"><span class="counter" data-target="4">0</span></div>
+              <div class="metric-label" data-i18n="m1Label">Live Websites Built</div>
+              <div class="metric-sub mono-tag">Roledost · IQ Earners · Helloooo · Hospital</div>
+            </div>
+            <div class="metric-card tilt-card" data-cursor="INFO">
+              <div class="card-glow"></div>
+              <span class="metric-index mono-tag">02</span>
+              <div class="metric-value"><span class="counter" data-target="6">0</span></div>
+              <div class="metric-label" data-i18n="m2Label">Web, BI &amp; ML Projects</div>
+              <div class="metric-sub mono-tag">Next.js · Python · Power BI</div>
+            </div>
+            <div class="metric-card tilt-card" data-cursor="INFO">
+              <div class="card-glow"></div>
+              <span class="metric-index mono-tag">03</span>
+              <div class="metric-value">20<span class="accent">h</span></div>
+              <div class="metric-label" data-i18n="m3Label">Available in Berlin</div>
+              <div class="metric-sub mono-tag" data-i18n="m3Sub">Student visa · Full-time on breaks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <div class="hero-scroll-cue">
+          <div class="scroll-line"></div>
+          <span class="mono-tag" data-i18n="scrollCue">SCROLL TO EXPLORE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VELOCITY KINETIC MARQUEE ==================== -->
+    <div class="kinetic-ribbon" aria-hidden="true">
+      <div class="ribbon-track" id="ribbonTrack">
+        <div class="ribbon-group">
+          <span>ROLEDOST.APP · AI CAREER ENGINE</span><span class="ribbon-sep">✦</span>
+          <span>IQEARNERS.ONLINE · EXAM PLATFORM</span><span class="ribbon-sep">✦</span>
+          <span>HELLOOOO.SITE · WEBRTC VIDEO &amp; VOICE</span><span class="ribbon-sep">✦</span>
+          <span>SRIKAMALAHOSPITAL.ONLINE · AI HEALTHCARE</span><span class="ribbon-sep">✦</span>
+          <span>PYTHON · SCIKIT-LEARN · POWER BI</span><span class="ribbon-sep">✦</span>
+          <span>BERLIN WORKING STUDENT</span><span class="ribbon-sep">✦</span>
+        </div>
+        <div class="ribbon-group">
+          <span>ROLEDOST.APP · AI CAREER ENGINE</span><span class="ribbon-sep">✦</span>
+          <span>IQEARNERS.ONLINE · EXAM PLATFORM</span><span class="ribbon-sep">✦</span>
+          <span>HELLOOOO.SITE · WEBRTC VIDEO &amp; VOICE</span><span class="ribbon-sep">✦</span>
+          <span>SRIKAMALAHOSPITAL.ONLINE · AI HEALTHCARE</span><span class="ribbon-sep">✦</span>
+          <span>PYTHON · SCIKIT-LEARN · POWER BI</span><span class="ribbon-sep">✦</span>
+          <span>BERLIN WORKING STUDENT</span><span class="ribbon-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SELECTED PROJECTS (INTERACTIVE SHOWCASE) ==================== -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-meta">
+            <span class="mono-tag section-num" data-i18n="sec1Num">01 / SELECTED WORK</span>
+            <h2 class="section-title"><span data-i18n="sec1TitleA">Projects I've</span> <span class="text-gradient" data-i18n="sec1TitleB">Built</span></h2>
+          </div>
+          <p class="section-desc" data-i18n="sec1Desc">
+            Four live websites I planned, built, and launched end-to-end, plus two data analytics and machine learning projects.
+            Click any card to read how it works, or visit the live site directly.
+          </p>
+        </div>
+
+        <!-- Project Filter Tabs -->
+        <div class="filter-bar reveal-up" role="tablist" aria-label="Filter projects by domain">
+          <button class="filter-pill active magnetic" data-filter="all" role="tab" aria-selected="true" data-cursor="FILTER" data-i18n="fAll">All Projects (6)</button>
+          <button class="filter-pill magnetic" data-filter="fullstack" role="tab" aria-selected="false" data-cursor="FILTER" data-i18n="fWeb">Live Websites (4)</button>
+          <button class="filter-pill magnetic" data-filter="data" role="tab" aria-selected="false" data-cursor="FILTER" data-i18n="fData">Data &amp; ML (2)</button>
+        </div>
+
+        <!-- Asymmetric Editorial Bento Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: Roledost (Featured Live) -->
+          <article class="project-card featured tilt-card reveal-up" data-category="fullstack" data-project="roledost" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual has-screenshot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <span class="chrome-url mono-tag">roledost.app</span>
+                <span class="hud-badge"><span class="pulse-dot live"></span>LIVE</span>
+              </div>
+              <div class="project-shot-wrap">
+                <img src="./assets/roledost.png" alt="Roledost live website screenshot — AI-tailored job application platform" class="project-shot" loading="eager" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 01</span>
+                <span class="project-role mono-tag">WISENTRY · AI + HUMAN WORKFLOW</span>
+              </div>
+              <h3 class="project-title">Roledost</h3>
+              <p class="project-summary">
+                A job-application platform that matches your real CV to verified openings and sends 10–30 tailored applications a day —
+                with a ghost-job filter, visa &amp; language checks, optional approval before sending, and mock interview practice.
+              </p>
+              <div class="project-tags">
+                <span>Next.js</span><span>TypeScript</span><span>AI CV Tailoring</span><span>Ghost-Job Filter</span><span>Multi-Currency</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <a href="https://roledost.app" target="_blank" rel="noopener noreferrer" class="live-link magnetic" data-cursor="OPEN" onclick="event.stopPropagation()">
+                  <span>roledost.app</span>
+                  <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: IQ Earners (Featured Live) -->
+          <article class="project-card featured tilt-card reveal-up" data-category="fullstack" data-project="iq-earners" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual has-screenshot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <span class="chrome-url mono-tag">iqearners.online</span>
+                <span class="hud-badge"><span class="pulse-dot live"></span>LIVE</span>
+              </div>
+              <div class="project-shot-wrap">
+                <img src="./assets/iqearners.png" alt="IQ Earners live website screenshot — exam practice and merit quiz platform" class="project-shot" loading="eager" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 02</span>
+                <span class="project-role mono-tag">WISENTRY ACADEMY · EDTECH</span>
+              </div>
+              <h3 class="project-title">IQ Earners</h3>
+              <p class="project-summary">
+                An exam prep platform for UPSC, SSC, Banking, Railways, and State Exams with 60 courses, 796 lessons,
+                daily timed quizzes, offline practice packs, proctored mock tests, and verifiable merit certificates.
+              </p>
+              <div class="project-tags">
+                <span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PWA Offline</span><span>Proctoring</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <a href="https://iqearners.online" target="_blank" rel="noopener noreferrer" class="live-link magnetic" data-cursor="OPEN" onclick="event.stopPropagation()">
+                  <span>iqearners.online</span>
+                  <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Helloooo (Featured Live) -->
+          <article class="project-card featured tilt-card reveal-up" data-category="fullstack" data-project="helloooo" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual has-screenshot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <span class="chrome-url mono-tag">helloooo.site</span>
+                <span class="hud-badge"><span class="pulse-dot live"></span>LIVE</span>
+              </div>
+              <div class="project-shot-wrap">
+                <img src="./assets/helloooo.png" alt="Helloooo live website screenshot — anonymous WebRTC video chat and voice rooms" class="project-shot" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 03</span>
+                <span class="project-role mono-tag">REAL-TIME WEBRTC · SOCIAL</span>
+              </div>
+              <h3 class="project-title">Helloooo</h3>
+              <p class="project-summary">
+                An anonymous real-time video chat and voice rooms site with interest matching, 1-on-1 WebRTC video,
+                group rooms, instant no-signup access, and built-in safety checks.
+              </p>
+              <div class="project-tags">
+                <span>Next.js</span><span>TypeScript</span><span>WebRTC</span><span>WebSocket</span><span>AI Safety</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <a href="https://helloooo.site" target="_blank" rel="noopener noreferrer" class="live-link magnetic" data-cursor="OPEN" onclick="event.stopPropagation()">
+                  <span>helloooo.site</span>
+                  <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Sri Kamala Hospital (Featured Live) -->
+          <article class="project-card featured tilt-card reveal-up" data-category="fullstack" data-project="srikamala" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual has-screenshot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <span class="chrome-url mono-tag">srikamalahospital.online</span>
+                <span class="hud-badge"><span class="pulse-dot live"></span>LIVE</span>
+              </div>
+              <div class="project-shot-wrap">
+                <img src="./assets/srikamalahospital.png" alt="Sri Kamala Hospital live website screenshot — bilingual AI healthcare hub" class="project-shot" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 04</span>
+                <span class="project-role mono-tag">DIGITAL HEALTHCARE · BILINGUAL</span>
+              </div>
+              <h3 class="project-title">Sri Kamala Hospital</h3>
+              <p class="project-summary">
+                A bilingual (Telugu and English) website for a hospital in Suryapet where patients can book OP tokens online,
+                check prices for 100+ lab tests, order medicines from the pharmacy, and use a symptom &amp; lab report helper.
+              </p>
+              <div class="project-tags">
+                <span>Next.js</span><span>Telugu + English</span><span>AI Health Desk</span><span>OP Booking</span><span>Pharmacy</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <a href="https://srikamalahospital.online" target="_blank" rel="noopener noreferrer" class="live-link magnetic" data-cursor="OPEN" onclick="event.stopPropagation()">
+                  <span>srikamalahospital.online</span>
+                  <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: Retail Analytics Dashboard -->
+          <article class="project-card featured tilt-card reveal-up" data-category="data" data-project="retail-bi" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual compact">
+              <canvas class="project-canvas" data-viz="bi-kpi" aria-hidden="true"></canvas>
+              <div class="visual-hud">
+                <span class="mono-tag">BI // KPI TELEMETRY</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 05</span>
+                <span class="project-role mono-tag">DATA ANALYTICS</span>
+              </div>
+              <h3 class="project-title">Retail Analytics Dashboard</h3>
+              <p class="project-summary">
+                Interactive executive dashboard unifying sales, inventory, and customer segments
+                to track live KPIs, margin trends, and stock velocity.
+              </p>
+              <div class="project-tags">
+                <span>Power BI</span><span>DAX</span><span>Excel</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: Health-Risk Prediction -->
+          <article class="project-card featured tilt-card reveal-up" data-category="data" data-project="health-ml" data-cursor="INSPECT" tabindex="0">
+            <div class="card-glow"></div>
+            <div class="project-visual compact">
+              <canvas class="project-canvas" data-viz="ml-cluster" aria-hidden="true"></canvas>
+              <div class="visual-hud">
+                <span class="mono-tag">ML // CLASSIFICATION</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="mono-tag project-idx">PRJ // 06</span>
+                <span class="project-role mono-tag">MACHINE LEARNING</span>
+              </div>
+              <h3 class="project-title">Health-Risk Prediction</h3>
+              <p class="project-summary">
+                Supervised classification pipeline predicting patient health risk — spanning data
+                cleaning, feature engineering, model tuning, and evaluation.
+              </p>
+              <div class="project-tags">
+                <span>Python</span><span>pandas</span><span>scikit-learn</span>
+              </div>
+              <div class="project-footer">
+                <span class="inspect-link">Inspect Architecture</span>
+                <svg class="inspect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE SKILL CONSTELLATION ==================== -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-meta">
+            <span class="mono-tag section-num" data-i18n="sec2Num">02 / SKILLS &amp; TOOLS</span>
+            <h2 class="section-title"><span data-i18n="sec2TitleA">What I</span> <span class="text-gradient" data-i18n="sec2TitleB">Work With</span></h2>
+          </div>
+          <p class="section-desc" data-i18n="sec2Desc">
+            Hover or drag any node to see how my web development, data science, database, and customer-facing skills fit together.
+          </p>
+        </div>
+
+        <div class="skills-workspace reveal-up">
+          <!-- Interactive Physics Constellation -->
+          <div class="constellation-stage" id="constellationStage" data-cursor="DRAG">
+            <div class="constellation-toolbar">
+              <button class="cluster-btn active" data-cluster="all">All Nodes</button>
+              <button class="cluster-btn" data-cluster="web">Web &amp; Full-Stack</button>
+              <button class="cluster-btn" data-cluster="data">Data &amp; ML</button>
+              <button class="cluster-btn" data-cluster="infra">DB &amp; Cloud</button>
+              <button class="cluster-btn" data-cluster="ops">Customer &amp; Ops</button>
+            </div>
+            <canvas id="constellationCanvas" aria-label="Interactive skill network graph"></canvas>
+            <div class="constellation-readout" id="constellationReadout">
+              <span class="mono-tag">ACTIVE NODE // HOVER OR DRAG NODES</span>
+            </div>
+          </div>
+
+          <!-- Structured Spec Sheet beside Canvas -->
+          <div class="skills-spec-panel">
+            <div class="spec-block">
+              <div class="spec-head">
+                <span class="spec-dot web"></span>
+                <span class="mono-tag">LANGUAGES &amp; WEB</span>
+              </div>
+              <p class="spec-items">TypeScript, JavaScript, Python, Java, C, SQL · React.js, Next.js, Node.js, HTML5, CSS3, Tailwind CSS, REST APIs</p>
+            </div>
+            <div class="spec-block">
+              <div class="spec-head">
+                <span class="spec-dot data"></span>
+                <span class="mono-tag">DATA &amp; ANALYTICS</span>
+              </div>
+              <p class="spec-items">Python (pandas, NumPy, scikit-learn), SQL, Power BI, DAX, Excel, Data Cleaning, Feature Engineering, KPI Reporting</p>
+            </div>
+            <div class="spec-block">
+              <div class="spec-head">
+                <span class="spec-dot infra"></span>
+                <span class="mono-tag">DATABASES &amp; CLOUD</span>
+              </div>
+              <p class="spec-items">PostgreSQL, MySQL, MongoDB, Supabase, Redis · AWS (basics), Vercel, Docker, Jenkins, Maven, Git, GitHub, CI/CD</p>
+            </div>
+            <div class="spec-block">
+              <div class="spec-head">
+                <span class="spec-dot ops"></span>
+                <span class="mono-tag">IT, OFFICE &amp; CUSTOMER</span>
+              </div>
+              <p class="spec-items">Microsoft 365 (Word, Excel, Outlook, Teams), Ticket Systems, Account Setup, Enquiry &amp; Complaint Resolution, Lead Follow-up</p>
+            </div>
+            <div class="spec-block languages-block">
+              <div class="spec-head">
+                <span class="spec-dot lang"></span>
+                <span class="mono-tag">SPOKEN LANGUAGES</span>
+              </div>
+              <div class="lang-bars">
+                <div class="lang-row">
+                  <span>English</span>
+                  <span class="mono-tag">FLUENT</span>
+                  <div class="lang-track"><div class="lang-fill" style="--pct: 96%"></div></div>
+                </div>
+                <div class="lang-row">
+                  <span>Telugu</span>
+                  <span class="mono-tag">NATIVE</span>
+                  <div class="lang-track"><div class="lang-fill" style="--pct: 100%"></div></div>
+                </div>
+                <div class="lang-row">
+                  <span>German</span>
+                  <span class="mono-tag">A1 → A2</span>
+                  <div class="lang-track"><div class="lang-fill" style="--pct: 36%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCROLL-LINKED TRAJECTORY SPINE ==================== -->
+    <section class="section trajectory-section" id="trajectory">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-meta">
+            <span class="mono-tag section-num" data-i18n="sec3Num">03 / EXPERIENCE &amp; EDUCATION</span>
+            <h2 class="section-title"><span data-i18n="sec3TitleA">My</span> <span class="text-gradient" data-i18n="sec3TitleB">Background</span></h2>
+          </div>
+          <p class="section-desc" data-i18n="sec3Desc">
+            My path from studying Computer Science in Hyderabad to building live web products and starting my M.Sc. in Berlin.
+          </p>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+          <!-- Scroll-driven glowing vertical spine -->
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine-fill" id="timelineSpineFill"></div>
+          </div>
+
+          <div class="timeline-item reveal-up">
+            <div class="timeline-node active"></div>
+            <div class="timeline-date mono-tag">2026 — 02/2028</div>
+            <div class="timeline-card tilt-card">
+              <div class="card-glow"></div>
+              <div class="timeline-badge edu">ACADEMIC · BERLIN</div>
+              <h3>M.Sc. Data Science</h3>
+              <div class="timeline-org">University of Europe for Applied Sciences · Berlin, Germany</div>
+              <p>Focus on data analysis, machine learning, and applied statistics. Expected graduation Feb 2028. Available immediately for Working Student roles (up to 20h/week during semester, full-time on breaks).</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up">
+            <div class="timeline-node active"></div>
+            <div class="timeline-date mono-tag">2025 — PRESENT</div>
+            <div class="timeline-card tilt-card">
+              <div class="card-glow"></div>
+              <div class="timeline-badge exp">EXPERIENCE · INDEPENDENT</div>
+              <h3>Founder &amp; Developer — Live Production Web Platforms</h3>
+              <div class="timeline-org">WiseNtry / Independent · Berlin &amp; Remote</div>
+              <ul class="timeline-list">
+                <li>Planned, architected, built, and launched four live production platforms end-to-end: <strong>Roledost</strong> (AI + human job application platform), <strong>IQ Earners</strong> (competitive exam &amp; quiz platform), <strong>Helloooo</strong> (WebRTC video &amp; voice rooms), and <strong>Sri Kamala Hospital</strong> (bilingual AI healthcare hub).</li>
+                <li>Owned the complete product lifecycle solo: requirements, system architecture, full-stack implementation, cloud deployment, payments, and iterative user feedback.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up">
+            <div class="timeline-node"></div>
+            <div class="timeline-date mono-tag">09/2025 — 01/2026</div>
+            <div class="timeline-card tilt-card">
+              <div class="card-glow"></div>
+              <div class="timeline-badge exp">EXPERIENCE · CUSTOMER &amp; SALES</div>
+              <h3>Sales Officer</h3>
+              <div class="timeline-org">SARK Projects Pvt. Ltd. · Hyderabad, India</div>
+              <ul class="timeline-list">
+                <li>Advised customers by phone and in person, qualified enquiries, and followed up on leads in a target-driven team.</li>
+                <li>Coordinated site visits and appointments while maintaining accurate, up-to-date CRM records and documentation.</li>
+                <li>Delivered against weekly targets, reported progress to team leads, and resolved customer objections calmly.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up">
+            <div class="timeline-node"></div>
+            <div class="timeline-date mono-tag">03/2024 — 04/2024</div>
+            <div class="timeline-card tilt-card">
+              <div class="card-glow"></div>
+              <div class="timeline-badge exp">INTERNSHIP · REMOTE</div>
+              <h3>Software Development Intern</h3>
+              <div class="timeline-org">PRASUNET Pvt. Ltd. · Remote</div>
+              <ul class="timeline-list">
+                <li>Built frontend components, backend integrations, and REST API endpoints in an agile distributed English-speaking team.</li>
+                <li>Planned database schemas and shipped modular, code-reviewed features via Git branch workflows to sprint deadlines.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up">
+            <div class="timeline-node"></div>
+            <div class="timeline-date mono-tag">2021 — 2025</div>
+            <div class="timeline-card tilt-card">
+              <div class="card-glow"></div>
+              <div class="timeline-badge edu">ACADEMIC · INDIA</div>
+              <h3>B.Tech Computer Science Engineering (Data Science)</h3>
+              <div class="timeline-org">Malla Reddy University · Hyderabad, India</div>
+              <p>Four-year engineering degree specialising in Data Science. Core foundations in programming, relational &amp; NoSQL databases, applied data science, and software engineering.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CREDENTIALS & STRENGTHS ==================== -->
+    <section class="section credentials-section" id="credentials">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-meta">
+            <span class="mono-tag section-num" data-i18n="sec4Num">04 / CERTIFICATIONS &amp; AVAILABILITY</span>
+            <h2 class="section-title"><span data-i18n="sec4TitleA">Courses &amp;</span> <span class="text-gradient" data-i18n="sec4TitleB">Details</span></h2>
+          </div>
+        </div>
+
+        <div class="credentials-grid">
+          <div class="cred-card tilt-card reveal-up">
+            <div class="card-glow"></div>
+            <span class="mono-tag cred-year">2024</span>
+            <h3>Data Analytics with Python</h3>
+            <p class="cred-org">NPTEL — Indian Institute of Technology Madras</p>
+          </div>
+          <div class="cred-card tilt-card reveal-up" style="--delay: 0.08s">
+            <div class="card-glow"></div>
+            <span class="mono-tag cred-year">2024</span>
+            <h3>AWS Cloud Virtual Internship</h3>
+            <p class="cred-org">EduSkills Foundation</p>
+          </div>
+          <div class="cred-card tilt-card reveal-up" style="--delay: 0.16s">
+            <div class="card-glow"></div>
+            <span class="mono-tag cred-year">2022 — 2023</span>
+            <h3>C · Java · HTML Programming</h3>
+            <p class="cred-org">WAVE Infotech</p>
+          </div>
+          <div class="cred-card tilt-card reveal-up" style="--delay: 0.24s">
+            <div class="card-glow"></div>
+            <span class="mono-tag cred-year">ONGOING · BERLIN</span>
+            <h3>German Language (A1 → A2)</h3>
+            <p class="cred-org">Language Course &amp; Self-Study, Berlin</p>
+          </div>
+        </div>
+
+        <!-- Berlin Readiness Strip -->
+        <div class="readiness-banner reveal-up">
+          <div class="readiness-item">
+            <span class="mono-tag">LOCATION</span>
+            <strong>Spandau, 13595 Berlin</strong>
+          </div>
+          <div class="readiness-item">
+            <span class="mono-tag">WORK AUTHORISATION</span>
+            <strong>Student Visa · Up to 20 hrs/week</strong>
+          </div>
+          <div class="readiness-item">
+            <span class="mono-tag">AVAILABILITY</span>
+            <strong>Immediate · Notice Period: None</strong>
+          </div>
+          <div class="readiness-item">
+            <span class="mono-tag">TARGET ROLES</span>
+            <strong>Working Student / Junior (IT, Data, Business)</strong>
+          </div>
+        </div>
+
+        <!-- Recruiter Job-Description Fit Checker (NVIDIA AI) -->
+        <div class="fit-checker-card reveal-up" id="fitChecker">
+          <div class="fit-head">
+            <div>
+              <span class="mono-tag accent" data-i18n="fitEyebrow">RECRUITER TOOL · NVIDIA AI</span>
+              <h3 data-i18n="fitTitle">Check How My Profile Fits Your Role</h3>
+              <p class="fit-sub" data-i18n="fitSub">Paste a Working Student or Junior job description — get an honest match score, matching skills, and the most relevant projects I've built.</p>
+            </div>
+            <div class="fit-samples">
+              <button type="button" class="fit-sample-btn" data-sample="data">Data Analytics Role</button>
+              <button type="button" class="fit-sample-btn" data-sample="fullstack">Full-Stack Next.js</button>
+              <button type="button" class="fit-sample-btn" data-sample="support">IT &amp; Customer Ops</button>
+            </div>
+          </div>
+
+          <form id="fitCheckForm" class="fit-form">
+            <textarea id="fitJdInput" rows="3" placeholder="Paste a job description or requirements here (English or German)..." required></textarea>
+            <div class="fit-actions">
+              <button type="submit" class="btn-primary magnetic" id="fitSubmitBtn" data-cursor="CHECK">
+                <span class="btn-label" data-i18n="fitBtn">Check Role Fit</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="mono-tag fit-status" id="fitStatus"></span>
+            </div>
+          </form>
+
+          <div class="fit-result" id="fitResult" hidden>
+            <div class="fit-score-ring">
+              <span class="fit-score-num" id="fitScoreNum">--%</span>
+              <span class="mono-tag">MATCH</span>
+            </div>
+            <div class="fit-details">
+              <p class="fit-summary" id="fitSummary"></p>
+              <div class="fit-meta-row">
+                <div>
+                  <span class="mono-tag fit-mini-label">MATCHED SKILLS</span>
+                  <div class="project-tags" id="fitSkills"></div>
+                </div>
+                <div>
+                  <span class="mono-tag fit-mini-label">RELEVANT PROJECTS</span>
+                  <ul class="fit-proj-list" id="fitProjects"></ul>
+                </div>
+              </div>
+              <p class="fit-note mono-tag" id="fitHonestNote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & SIGNAL BEAM ==================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal-up">
+          <div class="contact-left">
+            <span class="mono-tag section-num" data-i18n="sec5Num">05 / GET IN TOUCH</span>
+            <h2 class="contact-title"><span data-i18n="sec5TitleA">Looking for a Working Student in</span> <span class="text-gradient">Berlin</span>?</h2>
+            <p class="contact-desc" data-i18n="sec5Desc">
+              I'm available right away for Working Student or Junior roles in IT, data, or customer-facing teams.
+              Feel free to email, call, or send a quick message here.
+            </p>
+
+            <div class="contact-links">
+              <button type="button" class="contact-row magnetic copy-btn" data-copy="chamakurilokeshde@gmail.com" data-cursor="COPY">
+                <div>
+                  <span class="mono-tag">EMAIL</span>
+                  <strong>chamakurilokeshde@gmail.com</strong>
+                </div>
+                <span class="row-action mono-tag">COPY ↗</span>
+              </button>
+
+              <a href="mailto:chamakurilokeshde@gmail.com?subject=Phone%20Number%20Request%20%E2%80%94%20Berlin%20Role" class="contact-row magnetic" data-cursor="REQUEST">
+                <div>
+                  <span class="mono-tag">PHONE (BERLIN)</span>
+                  <strong>Shared privately upon email request</strong>
+                </div>
+                <span class="row-action mono-tag">REQUEST ↗</span>
+              </a>
+
+              <a href="https://github.com/chamakurilokesh866" target="_blank" rel="noopener noreferrer" class="contact-row magnetic" data-cursor="OPEN">
+                <div>
+                  <span class="mono-tag">GITHUB</span>
+                  <strong>github.com/chamakurilokesh866</strong>
+                </div>
+                <span class="row-action mono-tag">VISIT ↗</span>
+              </a>
+
+              <a href="https://linkedin.com/in/lokeshchamakuri" target="_blank" rel="noopener noreferrer" class="contact-row magnetic" data-cursor="OPEN">
+                <div>
+                  <span class="mono-tag">LINKEDIN</span>
+                  <strong>linkedin.com/in/lokeshchamakuri</strong>
+                </div>
+                <span class="row-action mono-tag">VISIT ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Signal Form -->
+          <div class="contact-right">
+            <form class="signal-form" id="signalForm">
+              <div class="form-header">
+                <span class="pulse-dot live"></span>
+                <span class="mono-tag" data-i18n="formHead">SEND A QUICK MESSAGE</span>
+              </div>
+              <div class="field-group">
+                <label for="senderName" class="mono-tag" data-i18n="formName">YOUR NAME / COMPANY</label>
+                <input id="senderName" name="name" type="text" placeholder="e.g. Alex Weber · Acme GmbH" required />
+              </div>
+              <div class="field-group">
+                <label for="senderEmail" class="mono-tag" data-i18n="formEmail">EMAIL ADDRESS</label>
+                <input id="senderEmail" name="email" type="email" placeholder="alex@company.de" required />
+              </div>
+              <div class="field-group">
+                <label for="senderMessage" class="mono-tag" data-i18n="formMsg">MESSAGE</label>
+                <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me a bit about the role or project..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width magnetic" data-cursor="SEND">
+                <span class="btn-bg"></span>
+                <span class="btn-label" data-i18n="formBtn">Send Message</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <p class="form-note mono-tag" id="formNote" data-i18n="formNote">Saved directly to Lokesh's inbox.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">LOKESH CHAMAKURI<span class="accent-dot">.</span></span>
+        <span class="mono-tag">BERLIN, GERMANY · © <span id="footerYear">2026</span></span>
+      </div>
+      <div class="footer-right mono-tag">
+        <span>BUILT BY LOKESH CHAMAKURI</span>
+        <a href="/admin" class="back-top magnetic" data-cursor="ADMIN">ADMIN</a>
+        <a href="#hero" class="back-top magnetic" data-cursor="TOP">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT ARCHITECTURE MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel" id="modalPanel">
+      <button class="modal-close magnetic" id="modalClose" type="button" aria-label="Close modal" data-cursor="CLOSE">✕</button>
+      <div class="modal-header">
+        <span class="mono-tag" id="modalIndex">PRJ // 01</span>
+        <h3 id="modalTitle">Project Title</h3>
+        <p id="modalSubtitle" class="modal-subtitle"></p>
+      </div>
+      <div class="modal-preview-wrap" id="modalPreviewWrap" hidden>
+        <img id="modalPreviewImg" src="" alt="" class="modal-preview-img" />
+      </div>
+      <div class="modal-arch-diagram" id="modalDiagram"></div>
+      <div class="modal-grid">
+        <div>
+          <h4 class="mono-tag">SYSTEM HIGHLIGHTS</h4>
+          <ul id="modalHighlights" class="modal-list"></ul>
+        </div>
+        <div>
+          <h4 class="mono-tag">TECHNOLOGY STACK</h4>
+          <div id="modalTags" class="project-tags"></div>
+          <div class="modal-meta-box" id="modalMeta"></div>
+          <a id="modalLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary full-width modal-live-btn" hidden>
+            <span class="btn-label">Visit Live Platform</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Smart Project Q&A (NVIDIA AI) -->
+      <div class="modal-ai-box" id="modalAiBox">
+        <div class="modal-ai-head">
+          <span class="mono-tag accent">ASK AI ABOUT THIS PROJECT</span>
+          <div class="modal-ai-chips">
+            <button type="button" class="avatar-chip modal-q-chip" data-q="How was this built technically?">How is it built?</button>
+            <button type="button" class="avatar-chip modal-q-chip" data-q="What real problem does this solve?">What problem does it solve?</button>
+          </div>
+        </div>
+        <form id="modalAiForm" class="avatar-ai-form">
+          <input type="text" id="modalAiInput" placeholder="Ask a technical question about this project..." autocomplete="off" />
+          <button type="submit" aria-label="Ask project AI">↗</button>
+        </form>
+        <p class="modal-ai-answer" id="modalAiAnswer" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE (⌘K) ==================== -->
+  <div class="cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <span class="mono-tag">⌘K</span>
+        <input type="text" id="cmdInput" placeholder="Jump to section, copy email, toggle theme..." autocomplete="off" />
+        <button type="button" class="cmd-esc mono-tag" id="cmdClose">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPACT INTERACTIVE VOICE TOUR ==================== -->
+  <aside class="avatar-guide-dock minimized" id="avatarGuide" aria-label="Lokesh's Tour">
+    <div class="avatar-panel" id="avatarPanel">
+      <div class="avatar-panel-head">
+        <div class="avatar-id">
+          <span class="pulse-dot live"></span>
+          <span class="mono-tag">LOKESH'S TOUR</span>
+        </div>
+        <div class="avatar-head-actions">
+          <span class="avatar-step-badge mono-tag" id="avatarStepBadge">01 / INTRO</span>
+          <button type="button" class="avatar-icon-btn" id="avatarMuteBtn" aria-label="Toggle voice" title="Toggle voice">
+            <span class="mono-tag" id="avatarMuteLabel">SOUND ON</span>
+          </button>
+          <button type="button" class="avatar-icon-btn" id="avatarMinimizeBtn" aria-label="Minimize tour" title="Minimize">─</button>
+        </div>
+      </div>
+
+      <div class="avatar-speech-box">
+        <div class="voice-eq" id="voiceEq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="avatar-speech-text" id="avatarText">
+          Hi, I'm Lokesh. Press Play Tour if you'd like a quick walkthrough of my projects and background, or pick a topic below.
+        </p>
+      </div>
+
+      <div class="avatar-quick-chips">
+        <button type="button" class="avatar-chip" data-topic="platforms">Live Sites</button>
+        <button type="button" class="avatar-chip" data-topic="berlin">Berlin Visa</button>
+        <button type="button" class="avatar-chip" data-topic="datascience">Data &amp; ML</button>
+        <button type="button" class="avatar-chip" data-topic="contact">Contact</button>
+      </div>
+
+      <form class="avatar-ai-form" id="avatarAiForm">
+        <input type="text" id="avatarAiInput" placeholder="Ask anything about Lokesh..." autocomplete="off" aria-label="Ask Lokesh AI" />
+        <button type="submit" id="avatarAiSend" aria-label="Send question">↗</button>
+      </form>
+
+      <div class="avatar-tour-bar">
+        <button type="button" class="tour-step-btn" id="avatarPrevBtn" aria-label="Previous section">◀</button>
+        <button type="button" class="tour-play-btn" id="avatarTourBtn">
+          <span id="avatarTourLabel">▶ Play Tour</span>
+        </button>
+        <button type="button" class="tour-step-btn" id="avatarNextBtn" aria-label="Next section">▶</button>
+      </div>
+    </div>
+
+    <button type="button" class="avatar-orb-btn" id="avatarOrbBtn" aria-label="Open Lokesh's Tour" data-cursor="TOUR">
+      <div class="avatar-orb-rings" aria-hidden="true">
+        <span class="orb-ring r1"></span>
+        <span class="orb-ring r2"></span>
+      </div>
+      <div class="avatar-orb-3d" id="avatarOrb3d">
+        <img src="./assets/portrait.jpg" alt="Lokesh's Tour" class="avatar-3d-img" id="avatar3dImg" />
+        <div class="avatar-orb-glare" aria-hidden="true"></div>
+      </div>
+      <span class="avatar-orb-tag mono-tag">TOUR</span>
+    </button>
+  </aside>
+
+  <!-- Spring Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

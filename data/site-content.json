@@ -1,0 +1,136 @@
+{
+  "profile": {
+    "name": "Lokesh Chamakuri",
+    "eyebrow": "M.SC. DATA SCIENCE STUDENT · FULL-STACK DEVELOPER · BERLIN",
+    "availability": "WORKING STUDENT / JUNIOR · UP TO 20H/WK · IMMEDIATE",
+    "location": "Spandau, 13595 Berlin, Germany",
+    "email": "chamakurilokeshde@gmail.com",
+    "github": "https://github.com/chamakurilokesh866",
+    "linkedin": "https://linkedin.com/in/lokeshchamakuri",
+    "bio": "Computer Science graduate now studying for an M.Sc. in Data Science in Berlin. I build and maintain live web products, work with data analytics and machine learning, and bring real customer-facing experience from sales and support.",
+    "tourGreeting": "Hi, I'm Lokesh. Press Play Tour for a quick walkthrough, or ask my NVIDIA AI anything about my projects and availability."
+  },
+  "ai": {
+    "enabled": true,
+    "model": "meta/llama-3.1-8b-instruct",
+    "temperature": 0.45,
+    "maxTokens": 220,
+    "systemPrompt": "You are Lokesh Chamakuri's friendly, concise portfolio assistant. Answer in natural, plain human English (2-3 short sentences max, no robotic buzzwords). Facts: Lokesh is an M.Sc. Data Science student at University of Europe for Applied Sciences in Berlin (2026-02/2028) with a B.Tech in CSE (Data Science) from Malla Reddy University, Hyderabad. He lives in Spandau, Berlin, holds a German Student Visa (up to 20 hrs/week during semester, full-time on breaks, immediate start, no notice period). Live websites he built: Roledost (roledost.app - AI + human tailored job applications with ghost-job filter & visa checks), IQ Earners (iqearners.online - 60 courses, 796 lessons, timed quizzes & proctored mocks), Helloooo (helloooo.site - anonymous WebRTC video & voice chat), Sri Kamala Hospital (srikamalahospital.online - bilingual Telugu/English hospital portal with OP booking, lab prices, pharmacy & AI health desk). Data projects: Retail Analytics Dashboard (Power BI, DAX, Excel) and Health-Risk Prediction (Python, pandas, scikit-learn). Skills: TypeScript, JavaScript, Python, Java, SQL, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Redis, Docker, AWS, Power BI. Languages: English (fluent), Telugu (native), German (A1 learning A2). NEVER share a phone number; direct people to email chamakurilokeshde@gmail.com or LinkedIn."
+  },
+  "projects": [
+    {
+      "id": "roledost",
+      "index": "PRJ // 01",
+      "role": "WISENTRY · AI + HUMAN WORKFLOW",
+      "title": "Roledost",
+      "category": "fullstack",
+      "url": "https://roledost.app",
+      "domain": "roledost.app",
+      "image": "./assets/roledost.png",
+      "summary": "A job-application platform that matches your real CV to verified openings and sends 10–30 tailored applications a day — with a ghost-job filter, visa & language checks, optional approval before sending, and mock interview practice.",
+      "tags": ["Next.js", "TypeScript", "AI CV Tailoring", "Ghost-Job Filter", "Multi-Currency"],
+      "diagram": ["PDF/DOCX CV Parse", "Ghost-Job & Visa Filter", "AI Resume Tailoring", "Specialist Review", "Interview Prep"],
+      "highlights": [
+        "Honest resume-first tailoring: parses PDF/DOCX CVs into a confirmed profile and tailors applications strictly from verified facts without inventing experience.",
+        "Ghost-job risk filter scores listings for age, repost patterns, missing contact/salary signals, and hides matches below 60%.",
+        "Human-in-the-loop workflow combining AI drafting with dedicated specialists, unknown-question routing, optional Approval Mode, and multi-currency subscription tiers."
+      ],
+      "meta": "URL: roledost.app\nPRODUCT: WiseNtry Beta\nPLANS: Starter (10/day) · Pro (20/day) · Premium (30/day)"
+    },
+    {
+      "id": "iq-earners",
+      "index": "PRJ // 02",
+      "role": "WISENTRY ACADEMY · EDTECH",
+      "title": "IQ Earners",
+      "category": "fullstack",
+      "url": "https://iqearners.online",
+      "domain": "iqearners.online",
+      "image": "./assets/iqearners.png",
+      "summary": "An exam prep platform for UPSC, SSC, Banking, Railways, and State Exams with 60 courses, 796 lessons, daily timed quizzes, offline practice packs, proctored mock tests, and verifiable merit certificates.",
+      "tags": ["Next.js", "TypeScript", "Supabase", "PWA Offline", "Proctoring"],
+      "diagram": ["60 Courses & 796 Lessons", "6-Axis AI Skill Radar", "Offline PWA & Proctored Mocks", "Audited Leaderboards", "QR Merit Certificates"],
+      "highlights": [
+        "Delivers 60 structured courses and 796 lessons alongside daily timed 10-question quizzes, live tournaments, and transparent score-then-time leaderboards.",
+        "Features a real-time 6-axis AI competency radar, multilingual study companion (English, Telugu, Hindi), and AI + human faculty doubt resolution.",
+        "Built zero-network offline PWA practice packs (+2 / -0.5 scoring), proctored mock hall with digital scratchpad, Cloudflare Turnstile fairness checks, and public QR certificate verification."
+      ],
+      "meta": "URL: iqearners.online\nSCALE: 60 Courses · 796 Lessons\nLANGUAGES: English · Telugu · Hindi"
+    },
+    {
+      "id": "helloooo",
+      "index": "PRJ // 03",
+      "role": "REAL-TIME WEBRTC · SOCIAL",
+      "title": "Helloooo",
+      "category": "fullstack",
+      "url": "https://helloooo.site",
+      "domain": "helloooo.site",
+      "image": "./assets/helloooo.png",
+      "summary": "An anonymous real-time video chat and voice rooms site with interest matching, 1-on-1 WebRTC video, group rooms, instant no-signup access, and built-in safety checks.",
+      "tags": ["Next.js", "TypeScript", "WebRTC", "WebSocket", "AI Safety"],
+      "diagram": ["Interest Matchmaking", "Cloudflare Turnstile Gate", "WebSocket Signalling", "WebRTC P2P Video/Voice", "AI Safety Moderation"],
+      "highlights": [
+        "Engineered real-time 1-on-1 WebRTC video chat, multi-user group video rooms, and live voice channels with low-latency WebSocket signalling.",
+        "Implemented interest-based matching, zero-signup instant entry, and a creator program for community hosts.",
+        "Integrated 18+ age verification, Cloudflare Turnstile anti-bot protection, and AI-assisted safety moderation."
+      ],
+      "meta": "URL: helloooo.site\nMODES: 1-on-1 Video · Group Rooms · Voice Channels\nROLE: Founder & Real-Time Architect"
+    },
+    {
+      "id": "srikamala",
+      "index": "PRJ // 04",
+      "role": "DIGITAL HEALTHCARE · BILINGUAL",
+      "title": "Sri Kamala Hospital",
+      "category": "fullstack",
+      "url": "https://srikamalahospital.online",
+      "domain": "srikamalahospital.online",
+      "image": "./assets/srikamalahospital.png",
+      "summary": "A bilingual (Telugu and English) website for a hospital in Suryapet where patients can book OP tokens online, check prices for 100+ lab tests, order medicines from the pharmacy, and use a symptom & lab report helper.",
+      "tags": ["Next.js", "Telugu + English", "AI Health Desk", "OP Booking", "Pharmacy"],
+      "diagram": ["Bilingual Portal (TE/EN)", "Online OP Token Booking", "Smart Diagnostics (100+ Tests)", "Smart Pharmacy (Rx)", "AI Health Desk"],
+      "highlights": [
+        "Built online General Medicine & Thursday Cardiology OP booking with instant digital token receipts to reduce hospital reception wait times.",
+        "Created Smart Diagnostics showcasing 100+ lab & blood tests with transparent live pricing and phone-based lab report status tracking.",
+        "Added an in-hospital Smart Pharmacy (cart + Rx verification), My Care patient records, and a bilingual AI Health Desk for symptom checks and lab report reading."
+      ],
+      "meta": "URL: srikamalahospital.online\nLOCATION: Suryapet, Telangana\nVERSION: Clinically Verified Hub v4.0"
+    },
+    {
+      "id": "retail-bi",
+      "index": "PRJ // 05",
+      "role": "DATA ANALYTICS",
+      "title": "Retail Analytics Dashboard",
+      "category": "data",
+      "url": "",
+      "domain": "",
+      "viz": "bi-kpi",
+      "summary": "Interactive executive dashboard unifying sales, inventory, and customer segments to track live KPIs, margin trends, and stock velocity.",
+      "tags": ["Power BI", "DAX", "Excel"],
+      "diagram": ["Raw Retail CSV/Excel", "Data Cleaning & Model", "DAX KPI Measures", "Power BI Visual Layer"],
+      "highlights": [
+        "Consolidated multi-table sales, stock inventory, and customer cohort data into a clean star schema.",
+        "Authored custom DAX measures for revenue velocity, margin tracking, and regional KPI comparisons.",
+        "Designed drill-down executive views enabling rapid identification of high-performing SKUs and stock bottlenecks."
+      ],
+      "meta": "DOMAIN: Business Intelligence\nFOCUS: Sales · Inventory · Customer KPIs"
+    },
+    {
+      "id": "health-ml",
+      "index": "PRJ // 06",
+      "role": "MACHINE LEARNING",
+      "title": "Health-Risk Prediction",
+      "category": "data",
+      "url": "",
+      "domain": "",
+      "viz": "ml-cluster",
+      "summary": "Supervised classification pipeline predicting patient health risk — spanning data cleaning, feature engineering, model tuning, and evaluation.",
+      "tags": ["Python", "pandas", "scikit-learn"],
+      "diagram": ["Patient Dataset", "Cleaning & Imputation", "Feature Engineering", "scikit-learn Classifier", "Evaluation Metrics"],
+      "highlights": [
+        "Cleaned noisy clinical records, handled missing values, and engineered normalized predictive features in pandas.",
+        "Trained and compared supervised classification models in scikit-learn with cross-validation.",
+        "Evaluated model precision, recall, and risk stratification to ensure balanced clinical interpretability."
+      ],
+      "meta": "DOMAIN: Applied Machine Learning\nFOCUS: Data Cleaning · Feature Work · Evaluation"
+    }
+  ]
+}
