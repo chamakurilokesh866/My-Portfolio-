@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: lokesh-portfolio
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "echo no build step"
+    startCommand: "npm start"
+    healthCheckPath: /
+
+
+
+
+
+
+
+
+
