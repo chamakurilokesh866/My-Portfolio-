@@ -60,7 +60,7 @@ function getSecrets() {
     writeJson(SECRETS_FILE, saved);
   }
   return {
-    adminPassword: saved.adminPassword || process.env.ADMIN_PASSWORD || "lokesh-berlin-2026",
+    adminPassword: saved.adminPassword || process.env.ADMIN_PASSWORD || "",
     sessionSecret,
     nvidiaApiKey: saved.nvidiaApiKey || process.env.NVIDIA_API_KEY || "",
     nvidiaBaseUrl: saved.nvidiaBaseUrl || process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1"
@@ -527,6 +527,7 @@ Return STRICT JSON ONLY with keys:
       }
       const body = await readBody(req);
       const { adminPassword, sessionSecret } = getSecrets();
+      if (!adminPassword) return sendJson(res, 503, { error: "Admin is not configured. Set ADMIN_PASSWORD on the server." });
       if (!safeEqual(body.password || "", adminPassword)) {
         return sendJson(res, 401, { error: "Invalid admin password." });
       }
